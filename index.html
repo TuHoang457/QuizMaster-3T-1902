@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster - Sản phẩm của nhóm 3T</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Bootstrap Icons (dùng cho icon nhỏ trong giao diện) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+  <!-- CSS riêng của QuizMaster -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header class="qm-header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand qm-logo" href="#" onclick="showSection('home')">
+          <i class="bi bi-mortarboard-fill"></i> QuizMaster <span class="qm-team-mini">3T</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#qmNavbar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="qmNavbar">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showSection('home')">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showSection('topics')">Luyện thi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showSection('admin')">Quản lý câu hỏi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showSection('results')">Kết quả</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="container my-4">
+    <!-- ---------- 1. TRANG CHỦ ---------- -->
+    <section id="home-section" class="qm-section">
+      <div class="qm-banner text-center text-white rounded-4 p-5 mb-5">
+        <h1 class="display-5 fw-bold"><i class="bi bi-stars"></i> QuizMaster - Hệ thống luyện thi trực tuyến</h1>
+        <p class="lead mb-3">
+          Website được xây dựng bởi nhóm 3T nhằm hỗ trợ học sinh, sinh viên
+         luyện tập trắc nghiệm theo chủ đề, làm bài trực tuyến và xem kết quả ngay sau khi nộp.
+        </p>
+
+        <p class="qm-team-badge">
+        <i class="bi bi-people-fill"></i> Nhóm thực hiện: Tú - Tùng - Tưởng
+        </p>
+        <button class="btn btn-light btn-lg fw-semibold" onclick="showSection('topics')">
+          <i class="bi bi-play-fill"></i> Bắt đầu luyện thi
+        </button>
+      </div>
+
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="qm-feature-card p-4 h-100">
+            <i class="bi bi-journal-check fs-1 qm-icon"></i>
+            <h5 class="mt-3">Ngân hàng câu hỏi</h5>
+            <p class="text-muted">Hệ thống lưu trữ câu hỏi theo từng chủ đề, giúp người học dễ dàng ôn tập.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="qm-feature-card p-4 h-100">
+            <i class="bi bi-lightning-charge fs-1 qm-icon"></i>
+            <h5 class="mt-3">Luyện thi trực tuyến</h5>
+            <p class="text-muted">Người dùng có thể chọn chủ đề, làm bài trắc nghiệm và nộp bài ngay trên website.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="qm-feature-card p-4 h-100">
+            <i class="bi bi-gear-fill fs-1 qm-icon"></i>
+            <h5 class="mt-3">Quản lý dễ dàng</h5>
+            <p class="text-muted">Nhóm xây dựng chức năng thêm, sửa, xóa câu hỏi và chủ đề bằng JavaScript.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 2. LUYỆN THI - CHỌN CHỦ ĐỀ ---------- -->
+    <section id="topics-section" class="qm-section d-none">
+      <h2 class="qm-title mb-4"><i class="bi bi-collection"></i> Chọn chủ đề luyện thi</h2>
+      <div id="topics-list" class="row g-4">
+        <!-- Danh sách chủ đề được render bằng JavaScript -->
+      </div>
+    </section>
+
+    <!-- ---------- 3. LÀM BÀI TRẮC NGHIỆM ---------- -->
+    <section id="quiz-section" class="qm-section d-none">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="qm-title mb-0"><i class="bi bi-pencil-square"></i> <span id="quiz-topic-name"></span></h2>
+        <button class="btn btn-outline-secondary btn-sm" onclick="showSection('topics')">
+          <i class="bi bi-arrow-left"></i> Quay lại chọn chủ đề
+        </button>
+      </div>
+      <div id="quiz-questions">
+        <!-- Danh sách câu hỏi được render bằng JavaScript -->
+      </div>
+      <div class="text-center mt-4 mb-5">
+        <button class="btn qm-btn-primary btn-lg" onclick="submitQuiz()">
+          <i class="bi bi-send-check"></i> Nộp bài
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- 4. KẾT QUẢ BÀI LÀM ---------- -->
+    <section id="result-section" class="qm-section d-none">
+      <h2 class="qm-title mb-4"><i class="bi bi-clipboard-data"></i> Kết quả bài làm</h2>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="qm-stat-card text-center p-3">
+            <div class="qm-stat-number" id="stat-total">0</div>
+            <div class="qm-stat-label">Tổng số câu</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="qm-stat-card text-center p-3">
+            <div class="qm-stat-number text-success" id="stat-correct">0</div>
+            <div class="qm-stat-label">Số câu đúng</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="qm-stat-card text-center p-3">
+            <div class="qm-stat-number text-danger" id="stat-wrong">0</div>
+            <div class="qm-stat-label">Số câu sai</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="qm-stat-card text-center p-3">
+            <div class="qm-stat-number qm-score" id="stat-score">0</div>
+            <div class="qm-stat-label">Điểm số (/10)</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-detail">
+        <!-- Chi tiết đáp án đúng / sai được render bằng JavaScript -->
+      </div>
+
+      <div class="text-center mt-4 mb-5">
+        <button class="btn qm-btn-primary btn-lg" onclick="retakeQuiz()">
+          <i class="bi bi-arrow-repeat"></i> Làm lại bài
+        </button>
+        <button class="btn btn-outline-secondary btn-lg ms-2" onclick="showSection('topics')">
+          <i class="bi bi-collection"></i> Chọn chủ đề khác
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- 5. LỊCH SỬ KẾT QUẢ ---------- -->
+    <section id="results-section" class="qm-section d-none">
+      <h2 class="qm-title mb-4"><i class="bi bi-bar-chart-line"></i> Lịch sử kết quả</h2>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle qm-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Chủ đề</th>
+              <th>Số câu đúng</th>
+              <th>Tổng số câu</th>
+              <th>Điểm</th>
+              <th>Thời gian</th>
+            </tr>
+          </thead>
+          <tbody id="results-history-body">
+            <!-- Lịch sử được render bằng JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <p id="no-results-msg" class="text-muted text-center d-none">Chưa có kết quả nào. Hãy làm một bài luyện thi!</p>
+    </section>
+
+    <!-- ---------- 6. QUẢN TRỊ: CÂU HỎI + CHỦ ĐỀ ---------- -->
+<section id="admin-section" class="qm-section d-none">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="qm-title mb-0">
+      <i class="bi bi-sliders"></i> Quản trị QuizMaster
+    </h2>
+  </div>
+
+  <!-- Tab quản trị -->
+  <ul class="nav nav-tabs qm-admin-tabs mb-4">
+    <li class="nav-item">
+      <button
+        class="nav-link active"
+        data-bs-toggle="tab"
+        data-bs-target="#question-admin-tab"
+        type="button"
+      >
+        <i class="bi bi-question-circle"></i> Quản lý câu hỏi
+      </button>
+    </li>
+
+    <li class="nav-item">
+      <button
+        class="nav-link"
+        data-bs-toggle="tab"
+        data-bs-target="#topic-admin-tab"
+        type="button"
+      >
+        <i class="bi bi-collection"></i> Quản lý chủ đề
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- TAB QUẢN LÝ CÂU HỎI -->
+    <div class="tab-pane fade show active" id="question-admin-tab">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="qm-subtitle mb-0">Danh sách câu hỏi</h4>
+
+        <button class="btn qm-btn-primary" onclick="openAddQuestionForm()">
+          <i class="bi bi-plus-lg"></i> Thêm câu hỏi mới
+        </button>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <select id="admin-filter-topic" class="form-select" onchange="renderAdminQuestions()">
+            <option value="all">Tất cả chủ đề</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle qm-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Chủ đề</th>
+              <th>Nội dung câu hỏi</th>
+              <th>Độ khó</th>
+              <th>Đáp án đúng</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-questions-body">
+            <!-- Danh sách câu hỏi render bằng JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB QUẢN LÝ CHỦ ĐỀ -->
+    <div class="tab-pane fade" id="topic-admin-tab">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h4 class="qm-subtitle mb-0">Danh sách chủ đề</h4>
+
+        <button class="btn qm-btn-primary" onclick="openAddTopicForm()">
+          <i class="bi bi-plus-lg"></i> Thêm chủ đề mới
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle qm-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tên chủ đề</th>
+              <th>Mô tả</th>
+              <th>Số câu hỏi</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-topics-body">
+            <!-- Danh sách chủ đề render bằng JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- ===================== MODAL THÊM / SỬA CÂU HỎI ===================== -->
+  <div class="modal fade" id="questionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="questionModalTitle">Thêm câu hỏi mới</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="question-form">
+            <input type="hidden" id="q-id" />
+
+            <div class="mb-3">
+              <label class="form-label">Chủ đề</label>
+              <select id="q-topic" class="form-select" required></select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Nội dung câu hỏi</label>
+              <textarea id="q-content" class="form-control" rows="2" required></textarea>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Đáp án A</label>
+                <input type="text" id="q-a" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Đáp án B</label>
+                <input type="text" id="q-b" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Đáp án C</label>
+                <input type="text" id="q-c" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Đáp án D</label>
+                <input type="text" id="q-d" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+              <div class="col-md-6">
+                <label class="form-label">Đáp án đúng</label>
+                <select id="q-correct" class="form-select" required>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Độ khó</label>
+                <select id="q-difficulty" class="form-select" required>
+                  <option value="De">Dễ</option>
+                  <option value="TrungBinh">Trung bình</option>
+                  <option value="Kho">Khó</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn qm-btn-primary" onclick="saveQuestion()">
+            <i class="bi bi-check-lg"></i> Lưu câu hỏi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL THÊM / SỬA CHỦ ĐỀ ===================== -->
+<div class="modal fade" id="topicModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="topicModalTitle">Thêm chủ đề mới</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="topic-form">
+          <input type="hidden" id="topic-id" />
+
+          <div class="mb-3">
+            <label class="form-label">Tên chủ đề</label>
+            <input
+              type="text"
+              id="topic-name"
+              class="form-control"
+              placeholder="Ví dụ: CSS cơ bản"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Mô tả chủ đề</label>
+            <textarea
+              id="topic-description"
+              class="form-control"
+              rows="3"
+              placeholder="Nhập mô tả ngắn cho chủ đề"
+              required
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Hủy
+        </button>
+
+        <button type="button" class="btn qm-btn-primary" onclick="saveTopic()">
+          <i class="bi bi-check-lg"></i> Lưu chủ đề
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="qm-footer text-center text-white py-3">
+    <p class="mb-0">&copy; 2026 QuizMaster | Sản phẩm Front-end của nhóm Tú, Tùng, Tưởng</p>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Bootstrap Bundle (bao gồm Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script riêng của QuizMaster -->
+  <script src="script.js"></script>
+</body>
+</html>
